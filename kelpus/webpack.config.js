@@ -23,6 +23,7 @@ module.exports = {
       '@api': path.resolve(__dirname, 'src/api'),
       '@navigation': path.resolve(__dirname, 'src/navigation'),
       // native-only module shims
+      'react-native-linear-gradient': path.resolve(__dirname, 'src/shims/react-native-linear-gradient.js'),
       'react-native-maps': path.resolve(__dirname, 'src/shims/react-native-maps.js'),
       'react-native-health-connect': path.resolve(__dirname, 'src/shims/react-native-health-connect.js'),
       'react-native-permissions': path.resolve(__dirname, 'src/shims/react-native-permissions.js'),
@@ -32,6 +33,8 @@ module.exports = {
       '@invertase/react-native-apple-authentication': path.resolve(__dirname, 'src/shims/react-native-apple-authentication.js'),
       '@react-native-kakao/user': path.resolve(__dirname, 'src/shims/react-native-kakao-user.js'),
       'react-native-health': path.resolve(__dirname, 'src/shims/react-native-health.js'),
+      'react-native-image-picker': path.resolve(__dirname, 'src/shims/react-native-image-picker.js'),
+      'react-native-config': path.resolve(__dirname, 'src/shims/react-native-config.js'),
     },
   },
   module: {
@@ -69,6 +72,7 @@ module.exports = {
       __DEV__: JSON.stringify(process.env.NODE_ENV !== 'production'),
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
       'process.env.API_BASE_URL': JSON.stringify(process.env.API_BASE_URL || ''),
+      'process.env.APP_ENV': JSON.stringify(process.env.APP_ENV || ''),
       'process.env.GOOGLE_WEB_CLIENT_ID': JSON.stringify(process.env.GOOGLE_WEB_CLIENT_ID || ''),
     }),
     new webpack.NormalModuleReplacementPlugin(
